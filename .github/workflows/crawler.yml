@@ -14,11 +14,16 @@ on:
         required: false
         default: false
         type: boolean
+      args:
+        description: Extra args to pass to the crawl command (e.g. --dry-run)
+        required: false
+        default: ''
+        type: string
 
 jobs:
   crawl:
     uses: relaton/support/.github/workflows/crawler.yml@main
     with:
-      args: ${{ inputs.force_refresh && 'iso-open-data-all' || '' }}
+      args: ${{ inputs.force_refresh && 'iso-open-data-all' || inputs.args }}
     secrets:
       args: ${{ secrets.GITHUB_TOKEN }}
